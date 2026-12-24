@@ -30,10 +30,7 @@ vars = list() # The list of variables.
 vars_a = list() # An unused placeholder for the variables.
 line = any # The line in any file.
 
-def condRun():
 
-
-    return bool
 class type:
     def entry(self, init):
         self.pscint = pscint
@@ -122,7 +119,7 @@ class math: # This defines the class for mathematical operations.
         self.expr = "{0} % {1}".format(self.a, self.b)
         return self.r
 
-    def floordiv(self, init):
+    def genericdiv(self, init):
         self.a = self
         self.b = init
         self.r = int(self.a // self.b)
@@ -138,7 +135,16 @@ class operands: # Much like the previous class, this defines the operations inst
         self.c = any
         self.r = any
         # operands.entry.line = self.r
-        
+
+    def var_val(self, init):
+        global vars
+        self.b = any
+        self.a = any
+        for var in vars:
+            print(var)
+            if self.a == vars[1]:
+                break
+        return self.a and self.b   
     def var_asg(self, init, const):
         # self.r/init here is the expression line
         # print(init)
@@ -153,6 +159,8 @@ class operands: # Much like the previous class, this defines the operations inst
         # print(a)
         name = a[1]
         value = a[2]
+        if value == int or float:
+            float(value)
         const = any
         if a[0] == "variable":
             const = False
@@ -195,12 +203,20 @@ class operands: # Much like the previous class, this defines the operations inst
     def log(self, init):
         str(init)
         global vars
-        self.a = init.replace("log(", " ")
-        self.expr = "log({0})".format(self.a)
-        print(vars[1])
-        if self.a == vars[0]:
-            self.a = self.a.replace(")", " ")
-            print(vars[1])
+        self.a = init
+        if self.a:
+            c= any
+            b = any
+            a = any
+            c = self.a.split(" ")
+            a = c[0]
+            b = c[2]
+            if a == any and b == any:
+                value = a + b
+        self.expr = "log({0})".format(value)
+        # print("pseudoLog:", value)
+        # self.a.rstrip("log(")
+        # self.a.rstrip(")")
 
         # print(self.r)
 
@@ -219,9 +235,6 @@ class operands: # Much like the previous class, this defines the operations inst
         self.a = f'when ({self.b})' + ' {'
         self.r = list()
         self.c = "}"
-
-            
-
 ops = operands()
 
 with open(testscript, "r") as f:
@@ -236,7 +249,7 @@ def calc(line):
     calculate.sub(line)
     calculate.mul(line)
     calculate.div(line)
-    calculate.floordiv(line)
+    calculate.genericdiv(line)
     calculate.remainder(line)
 
 def oper(line):
@@ -245,10 +258,8 @@ def oper(line):
     if strings[2] in str(line):
         return
     if line.startswith("log(") and line.endswith(")"):
-        if vars not in line:
-            pass
-        else:
-            ops.log(line)
+        ops.log(line)
+        print("scriptprint", value)
     if line.startswith("variable"):
         # line = line.replace()
         ops.var_asg(line, False)
@@ -258,14 +269,14 @@ def oper(line):
 
 def execIn():
     for line in contents:
+        print("scriptline:", line)
         if line is math:
             calc(line)
         else:
             oper(line)
-        print(line)
 
 def execOut(any):
-    print(any)
+    print("pseudoresult", any)
     pass
 
 # print(output)
@@ -282,7 +293,7 @@ when (1 > 0) {
 log("what?")
 }
 """
-ops.conditional(line)
+# ops.conditional(line)
 
 print("^^^ In / Out ^^^")
 print("vvv Stored Variables vvv")
